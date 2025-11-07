@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> CGPA Calculation </title>
+</head>
+<body>
+<h1><u><b> CGPA Calculator </u></b></h1>
+
+<div>
+<p> this mini project calculates the CGPA for university students. </p>
+</div>
+
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+struct Student {
+    double gpa1, gpa2, gpa3;
+
+    double calculateCgpa() {
+        return (gpa1 + gpa2 + gpa3) / 3.0;
+    }
+
+    void show() {
+        cout &lt;&lt; "GPA1: " &lt;&lt; gpa1 &lt;&lt; " GPA2: " &lt;&lt; gpa2 &lt;&lt; " GPA3: " &lt;&lt; gpa3 &lt;&lt; endl;
+        cout &lt;&lt; "CGPA: " &lt;&lt; calculateCgpa() &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Student student1 = {3.5, 3.75, 4.00};
+    Student student2 = {4.00, 4.00, 3.75};
+    Student student3 = {3.25, 3.00, 4.00};
+
+    cout &lt;&lt; "Students: " &lt;&lt; endl;
+    student1.show();
+    student2.show();
+    student3.show();
+
+    Student BestStudent = student1;
+    if (student2.calculateCgpa() &gt; BestStudent.calculateCgpa()) {
+        BestStudent = student2;
+    }
+    if (student3.calculateCgpa() &gt; BestStudent.calculateCgpa()) {
+        BestStudent = student3;
+    }
+
+    cout &lt;&lt; "Student with the best CGPA: ";
+    BestStudent.show();
+
+    double cgpa1 = student1.calculateCgpa();
+    double cgpa2 = student2.calculateCgpa();
+    double cgpa3 = student3.calculateCgpa();
+
+    if (cgpa1 == cgpa2 &amp;&amp; cgpa2 == cgpa3) {
+        cout &lt;&lt; "All students have the same CGPA.";
+    } else {
+        cout &lt;&lt; "Students do not have the same CGPA.";
+    }
+
+    return 0;
+}
+</code></pre>
+<a href = "index.html">Back to Portfolio</a>
+</body>
+</html>
+

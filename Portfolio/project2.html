@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> Area Calculation </title>
+</head>
+<body>
+<h1><u><b> Area Calculation</b></u> </h1>
+
+<div>
+<p> a mini project for calculating the areas of selected shapes. </p>
+</div>
+
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;string.h&gt;
+using namespace std;
+
+int main() {
+    int i, choice;
+    float radi, area, length, width, base, hight;
+    string shapes[5] = {"Circle", "Rectangle", "Triangle", "Square", "Exit"};
+    
+    cout &lt;&lt; "Choose the shape to calculate the area: " &lt;&lt; endl;
+    for(i = 0; i &lt; 5; i++) {
+        cout &lt;&lt; i + 1 &lt;&lt; ". " &lt;&lt; shapes[i] &lt;&lt; endl;
+    }
+    cout &lt;&lt; endl;
+
+    do {
+        cout &lt;&lt; "Enter your choice: ";
+        cin &gt;&gt; choice;
+
+        if(choice == 1) {
+            cout &lt;&lt; "Enter the radius of the circle: ";
+            cin &gt;&gt; radi;
+            area = 3.1416 * radi * radi;
+            cout &lt;&lt; "Area of the circle is: " &lt;&lt; area &lt;&lt; endl;
+            cout &lt;&lt; endl;
+        }
+        else if(choice == 2) {
+            cout &lt;&lt; "Enter the length of the rectangle: ";
+            cin &gt;&gt; length;
+            cout &lt;&lt; "Enter the width of the rectangle: ";
+            cin &gt;&gt; width;
+            area = length * width;
+            cout &lt;&lt; "Area of the rectangle is: " &lt;&lt; area &lt;&lt; endl;
+            cout &lt;&lt; endl;
+        }
+        else if(choice == 3) {
+            cout &lt;&lt; "Enter the base of the triangle: ";
+            cin &gt;&gt; base;
+            cout &lt;&lt; "Enter the height of the triangle: ";
+            cin &gt;&gt; hight;
+            area = 0.5 * base * hight;
+            cout &lt;&lt; "Area of the triangle is: " &lt;&lt; area &lt;&lt; endl;
+            cout &lt;&lt; endl;
+        }
+        else if(choice == 4) {
+            cout &lt;&lt; "Enter the length of the square: ";
+            cin &gt;&gt; length;
+            area = length * length;
+            cout &lt;&lt; "Area of the square is: " &lt;&lt; area &lt;&lt; endl;
+            cout &lt;&lt; endl;
+        }
+        else if(choice == 5) {
+            cout &lt;&lt; "Exiting the program. Goodbye!";
+        }
+        else {
+            cout &lt;&lt; "Please select from the menu!" &lt;&lt; endl;
+            cout &lt;&lt; endl;
+        }
+
+    } while(choice != 5);
+
+    return 0;
+}
+</code></pre>
+<a href = "index.html">Back to Portfolio</a>
+</body>
+</html>

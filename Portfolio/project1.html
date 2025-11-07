@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> Calculator project </title>
+</head>
+<body>
+<h1> <u><b>Basic calculator </u></b></h1>
+<div>
+<p> This is a calculator with basic addition, substraction, multiplication and division oparetion. Made this during my second semester! </p>
+
+</div>
+<pre><code>
+#include &lt;iostream&gt;
+
+using namespace std;
+
+int main()
+{
+    float number1, number2, result;
+    char op;
+    cout &lt;&lt; "Enter your numbers: " &lt;&lt; endl;
+    cin &gt;&gt; number1 &gt;&gt; op &gt;&gt; number2;
+
+    if(op == '+'){
+        result = number1 + number2;
+        cout &lt;&lt; "Addition is = " &lt;&lt; result;
+    }
+    else if(op == '-'){
+        result = number1 - number2;
+        cout &lt;&lt; "Subtraction is = " &lt;&lt; result;
+    }
+    else if(op == '*'){
+        result = number1 * number2;
+        cout &lt;&lt; "Multiplication is = " &lt;&lt; result;
+    }
+    else if(op == '/'){
+        if(number2 == 0){
+            cout &lt;&lt; "Math error" &lt;&lt; endl;
+        }
+        else{
+            result = number1 / number2;
+            cout &lt;&lt; "Division is = " &lt;&lt; result;
+        }
+    }
+    else if(op == '%'){
+        result = (int)number1 % (int)number2;
+        cout &lt;&lt; "Remainder is = " &lt;&lt; result;
+    }
+    else{
+        cout &lt;&lt; "Invalid Operator" &lt;&lt; endl;
+    }
+
+    return 0;
+}
+</code></pre>
+<a href = "index.html">Back to Portfolio</a>
+</body>
+</html>
+

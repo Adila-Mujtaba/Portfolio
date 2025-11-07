@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> Library management </title>
+</head>
+<body>
+<h1><u><b> Booklist for kids</u></b> </h1>
+
+<div>
+<p> this project was to manage a booklist for kids. </p>
+</div>
+
+<pre><code>
+#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+#include &lt;string.h&gt;
+using namespace std;
+
+class Book {
+public:
+    string title[20];
+    string author[20];
+    string type[20];
+    int count;
+
+    void changeCount() {
+        count = 0;
+    }
+
+    void getInfos() {
+        cout &lt;&lt; setw(20) &lt;&lt; "New Book Title" &lt;&lt; ": ";
+        cin.ignore();
+        getline(cin, title[count]);
+        cout &lt;&lt; setw(20) &lt;&lt; "New Book Author" &lt;&lt; ": ";
+        getline(cin, author[count]);
+        cout &lt;&lt; setw(20) &lt;&lt; "New Book Type" &lt;&lt; ": ";
+        getline(cin, type[count]);
+        count++;
+        cout &lt;&lt; "New Book is added" &lt;&lt; endl &lt;&lt; endl;
+    }
+
+    void seeList() {
+        cout &lt;&lt; "*************************************************BOOK LIST*************************************************" &lt;&lt; endl;
+        if (count == 0) {
+            cout &lt;&lt; "Empty list!" &lt;&lt; endl;
+        } else {
+            for (int i = 0; i &lt; count; i++) {
+                cout &lt;&lt; "Book " &lt;&lt; i + 1 &lt;&lt; endl;
+                cout &lt;&lt; setw(20) &lt;&lt; "\tBook Title " &lt;&lt; left &lt;&lt; ": " &lt;&lt; title[i] &lt;&lt; endl;
+                cout &lt;&lt; setw(20) &lt;&lt; "\tBook Author " &lt;&lt; left &lt;&lt; ": " &lt;&lt; author[i] &lt;&lt; endl;
+                cout &lt;&lt; setw(20) &lt;&lt; "\tBook Type " &lt;&lt; left &lt;&lt; ": " &lt;&lt; type[i] &lt;&lt; endl;
+            }
+            cout &lt;&lt; "***********************************************************************************************************" &lt;&lt; endl &lt;&lt; endl;
+        }
+    }
+
+    void deleteBook() {
+        int num;
+        cout &lt;&lt; "Which Book You want to delete from the book list? : ";
+        cin &gt;&gt; num;
+
+        if (num &lt;= count) {
+            for (int i = 0; i &lt; count; i++) {
+                if (i == (num - 1)) {
+                    cout &lt;&lt; title[i] &lt;&lt; "\t" &lt;&lt; author[i] &lt;&lt; "\t" &lt;&lt; type[i] &lt;&lt; endl;
+                    cout &lt;&lt; "This is Removed from the Book List" &lt;&lt; endl &lt;&lt; endl;
+                    for (int j = num - 1; j &lt; count - 1; j++) {
+                        title[j] = title[j + 1];
+                        author[j] = author[j + 1];
+                        type[j] = type[j + 1];
+                    }
+                }
+            }
+            count--;
+        } else {
+            cout &lt;&lt; "Invalid index!" &lt;&lt; endl;
+        }
+    }
+};
+
+int main() {
+    cout &lt;&lt; "To add a book in book list\t\t" &lt;&lt; left &lt;&lt; "Enter 1" &lt;&lt; endl;
+    cout &lt;&lt; setw(40) &lt;&lt; "To see book list" &lt;&lt; left &lt;&lt; "Enter 2" &lt;&lt; endl;
+    cout &lt;&lt; setw(40) &lt;&lt; "To delete a book from book list" &lt;&lt; left &lt;&lt; "Enter 3" &lt;&lt; endl;
+    cout &lt;&lt; setw(40) &lt;&lt; "To Exit" &lt;&lt; left &lt;&lt; "Enter 0" &lt;&lt; endl &lt;&lt; endl;
+
+    int choice;
+    Book b1;
+    b1.changeCount();
+
+    do {
+        cout &lt;&lt; setw(20) &lt;&lt; "Enter your choice" &lt;&lt; left &lt;&lt; ": ";
+        cin &gt;&gt; choice;
+
+        if (choice == 1) {
+            b1.getInfos();
+        } else if (choice == 2) {
+            b1.seeList();
+        } else if (choice == 3) {
+            b1.deleteBook();
+        } else if (choice &gt; 3) {
+            cout &lt;&lt; "Invalid Option!" &lt;&lt; endl;
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
+</code></pre>
+<a href = "index.html">Back to Portfolio</a>
+</body>
+</html>
